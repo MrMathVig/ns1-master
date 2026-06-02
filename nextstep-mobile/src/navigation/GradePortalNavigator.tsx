@@ -1,0 +1,32 @@
+import React from 'react'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import GradePortalDashboard from '../screens/GradePortalDashboard'
+import GradeViewerScreen from '../screens/GradeViewerScreen'
+import TranscriptScreen from '../screens/TranscriptScreen'
+import ClassScheduleScreen from '../screens/ClassScheduleScreen'
+import ContactTeachersScreen from '../screens/ContactTeachersScreen'
+import GpaSimulatorScreen from '../screens/GpaSimulatorScreen'
+
+export type GradePortalParamList = {
+  GradePortalHome: undefined
+  GradeViewer: undefined
+  Transcript: undefined
+  ClassSchedule: undefined
+  ContactTeachers: undefined
+  Simulator: undefined
+}
+
+const Stack = createNativeStackNavigator<GradePortalParamList>()
+
+export default function GradePortalNavigator(): React.JSX.Element {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
+      <Stack.Screen name="GradePortalHome" component={GradePortalDashboard} />
+      <Stack.Screen name="GradeViewer" component={GradeViewerScreen} />
+      <Stack.Screen name="Transcript" component={TranscriptScreen} />
+      <Stack.Screen name="ClassSchedule" component={ClassScheduleScreen} />
+      <Stack.Screen name="ContactTeachers" component={ContactTeachersScreen} />
+      <Stack.Screen name="Simulator" component={GpaSimulatorScreen} />
+    </Stack.Navigator>
+  )
+}
